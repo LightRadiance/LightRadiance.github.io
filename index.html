@@ -21,6 +21,13 @@ body_class: home
         {% endfor %}
       </div>
 
+      {% if site.author.research_interests.size > 0 %}
+      <p class="research-interests">
+        <strong>研究方向</strong>
+        <span>{{ site.author.research_interests | join: " · " | escape }}</span>
+      </p>
+      {% endif %}
+
       <ul class="contact-list">
         <li>
           <span class="contact-icon" aria-hidden="true">👋</span>

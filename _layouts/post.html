@@ -1,11 +1,12 @@
 ---
 layout: default
 ---
+{% assign publication_date = page.date | date: "%Y 年 %m 月 %d 日" %}
 <article class="wrap article-layout">
   <div class="article-main">
     <header class="article-header">
       <p class="eyebrow">
-        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y 年 %m 月 %d 日" }}</time>
+        <time datetime="{{ page.date | date_to_xmlschema }}">{{ publication_date }}</time>
       </p>
       <h1>{{ page.title }}</h1>
       {% if page.description %}
@@ -23,13 +24,13 @@ layout: default
       {% if page.previous or page.next %}
       <nav class="post-nav" aria-label="文章翻页">
         {% if page.previous %}
-        <a class="post-nav-link prev" href="{{ page.previous.url | relative_url }}">
+        <a class="post-nav-link" href="{{ page.previous.url | relative_url }}">
           <span class="post-nav-label">上一篇</span>
           <span class="post-nav-title">{{ page.previous.title }}</span>
         </a>
         {% endif %}
         {% if page.next %}
-        <a class="post-nav-link next" href="{{ page.next.url | relative_url }}">
+        <a class="post-nav-link" href="{{ page.next.url | relative_url }}">
           <span class="post-nav-label">下一篇</span>
           <span class="post-nav-title">{{ page.next.title }}</span>
         </a>
@@ -63,9 +64,10 @@ layout: default
 
         <div class="aside-meta">
           <p class="aside-label">发布</p>
-          <p>{{ page.date | date: "%Y 年 %m 月 %d 日" }}</p>
+          <p>{{ publication_date }}</p>
         </div>
       </div>
     </aside>
   </div>
 </article>
+<script src="{{ '/assets/js/main.js' | relative_url }}" defer></script>

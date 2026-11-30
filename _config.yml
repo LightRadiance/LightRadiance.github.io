@@ -19,11 +19,22 @@ author:
     - school: 浙江大学
       english: Zhejiang University
       years: 2026-至今
-      major: 软件工程 · Reinforce Learning · AI Infra
+      major: 软件工程
+  research_interests:
+    - Reinforce Learning
+    - AI Infra
 
 # 文章链接格式：/2026/09/14/文章名.html
 permalink: /:year/:month/:day/:title.html
 
-# 说明文档不参与建站
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+
+# 说明文档与本地文章模板不参与建站
 exclude:
   - README.md
+  - assets/template
