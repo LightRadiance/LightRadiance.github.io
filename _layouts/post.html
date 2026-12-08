@@ -70,4 +70,15 @@ layout: default
     </aside>
   </div>
 </article>
+
+<dialog class="image-viewer" id="image-viewer" aria-label="图片预览">
+  <div class="image-viewer-toolbar">
+    <button class="image-viewer-size" type="button" aria-pressed="false">原始尺寸</button>
+    <form method="dialog">
+      <button type="submit" autofocus>关闭</button>
+    </form>
+  </div>
+  <div class="image-viewer-viewport" role="region" aria-label="图片区域" tabindex="0"></div>
+</dialog>
+
 <script src="{{ '/assets/js/main.js' | relative_url }}" defer></script>

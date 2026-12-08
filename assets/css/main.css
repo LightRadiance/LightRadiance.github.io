@@ -539,9 +539,9 @@ a {
   margin-block: var(--article-block-space);
 }
 
-.prose :is(h2, h3, h4, h5) {
+.prose :is(h2, h3, h4, h5, h6) {
   color: var(--text);
-  font-weight: 600;
+  font-weight: 650;
   letter-spacing: -0.015em;
   line-height: 1.4;
   scroll-margin-top: calc(var(--header-h) + 24px);
@@ -551,23 +551,30 @@ a {
   margin-block: 2.2em 0.8em;
   padding-bottom: 0.4em;
   border-bottom: 1px solid var(--line);
-  font-size: 1.52rem;
+  font-size: 1.65rem;
 }
 
 .prose h3 {
   margin-block: 1.85em 0.65em;
-  font-size: 1.22rem;
+  font-size: 1.38rem;
 }
 
 .prose h4 {
-  margin-block: 1.65em 0.5em;
-  font-size: 1.1rem;
+  margin-block: 1.65em 0.55em;
+  font-size: 1.22rem;
 }
 
 .prose h5 {
-  margin-block: 1.5em 0.5em;
-  font-size: 1rem;
-  font-weight: 650;
+  margin-block: 1.45em 0.45em;
+  color: var(--accent-strong);
+  font-size: 1.12rem;
+}
+
+.prose h6 {
+  margin-block: 1.35em 0.4em;
+  color: var(--muted);
+  font-size: 1.0625rem;
+  letter-spacing: 0.01em;
 }
 
 .prose a {
@@ -677,6 +684,18 @@ a {
   margin: 0 auto;
 }
 
+.image-viewer-trigger {
+  display: block;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  margin-inline: auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--article-radius);
+  background: none;
+  cursor: zoom-in;
+}
+
 .prose figcaption {
   margin-top: 10px;
   color: var(--faint);
@@ -760,6 +779,77 @@ a {
   margin-block: 3em;
   border: 0;
   border-top: 1px solid var(--line);
+}
+
+/* 图片预览 */
+
+.image-viewer {
+  position: fixed;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  max-inline-size: none;
+  max-block-size: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.image-viewer[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+body:has(.image-viewer[open]) {
+  overflow: hidden;
+}
+
+.image-viewer-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 12px var(--gutter);
+  border-bottom: 1px solid var(--line);
+}
+
+.image-viewer-toolbar button {
+  min-height: 40px;
+  padding: 6px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--card-bg);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.image-viewer-toolbar button:hover,
+.image-viewer-size[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--accent-strong);
+}
+
+.image-viewer-viewport {
+  display: flex;
+  min-inline-size: 0;
+  padding: clamp(8px, 2vw, 24px);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.image-viewer-viewport img {
+  flex: none;
+  max-block-size: 100%;
+  margin: auto;
+  object-fit: contain;
+  background: white;
+}
+
+.image-viewer:has(.image-viewer-size[aria-pressed="true"]) img {
+  max-inline-size: none;
+  max-block-size: none;
 }
 
 /* Rouge 代码高亮（与站点配色统一） */
@@ -899,8 +989,21 @@ a {
   border-left: 1px solid var(--line);
 }
 
+.toc-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.toc-children {
+  display: flex;
+  flex-direction: column;
+}
+
 .toc-link {
   display: block;
+  flex: 1;
+  min-width: 0;
   margin-left: -1px;
   padding: 6px 0 6px 14px;
   border-left: 2px solid transparent;
@@ -926,6 +1029,55 @@ a {
 .toc-link.toc-h3 {
   padding-left: 28px;
   font-size: 0.82rem;
+}
+
+.toc-link.toc-h4 {
+  padding-left: 40px;
+  font-size: 0.78rem;
+}
+
+.toc-link.toc-h5 {
+  padding-left: 52px;
+  font-size: 0.76rem;
+}
+
+.toc-link.toc-h6 {
+  padding-left: 62px;
+  font-size: 0.75rem;
+}
+
+.toc-subtoggle {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin-top: 4px;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.95rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.toc-subtoggle:hover {
+  background: var(--card-bg);
+  color: var(--text);
+}
+
+.toc-subtoggle span {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.toc-subtoggle[aria-expanded="true"] span {
+  transform: rotate(90deg);
 }
 
 .aside-meta p:not(.aside-label) {

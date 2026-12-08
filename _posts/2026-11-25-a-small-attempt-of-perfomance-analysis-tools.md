@@ -288,9 +288,9 @@ Kernel 执行时间长达 1ms，这符合 Nsight Systems 章节输出 CUDA Kerne
 
 #### 解决方法
 
-既然瓶颈在于权重搬运，那最直观的想法是如何减少权重搬运，量化提供了一种解决思路。
+既然瓶颈在于显存上的权重搬运，那最直观的想法是如何减少权重搬运，量化提供了一种解决思路。
 
-量化并非直接丢掉小数点，把 BF16 权重转为 INT8 权重，那样计算精度损失太严重。核心目的是减少权重搬运量，因此只需使用 INT8 存储权重，读取计算以后再通过反量化还原结果，是一种典型的计算换内存手段。
+量化并非直接丢掉小数点，把 BF16 权重转为 INT8 权重，那样计算精度损失太严重。核心目的是减少权重搬运量，因此只需使用 INT8 存储权重，读取计算以后再通过反量化还原结果，是一种典型的计算换内存手段，这里采用的是 W8A16 量化。
 
 每个词表行算一个对称量化 scale，
 
@@ -298,7 +298,7 @@ $$
 scale = max(abs(w)) / 127
 $$
 
-再把 $round(w / scale)$ 限幅至 $[-127, 127]$。在线计算时，一个 Triton Program 负责几行词表，读入一段连续的 INT8 权重与向量 $x$，用 FP32 做乘加归约，然后乘 scale 写出 logits。
+再把 $round(w / scale)$ 限幅至 $[-127, 127]$。在线计算时，一个 Triton Program 负责几行词表，读入一段连续的 INT8 权重与向量 $x$，用 FP32 做乘加归约，然后乘 scale 写出 logits(该写法仅支持 batch=1)。
 
 ```python
 @triton.jit
@@ -352,11 +352,10 @@ def lm_head_int8_kernel(
 
 **性能对比**以 Decode 耗时与吞吐量作为评估指标，并使用 `ncu` 具体分析，可以看到  `lm_head_int8_kernel` 耗时直接减少了一半。
 
-Decode: 13.12 ms/step (15 steps)
-Output: 16 tokens, 75.35 tok/s
-
-Decode: 12.11 ms/step (15 steps)
-Output: 16 tokens, 81.08 tok/s
+| 指标 | 量化前（BF16） | 量化后（INT8） |
+| --- | ---: | ---: |
+| Decode | 13.12 ms/step (15 steps) | 12.11 ms/step (15 steps) |
+| Output | 16 tokens, 75.35 tok/s | 16 tokens, 81.08 tok/s |
 
 <figure class="profiler-figure">
   <img src="{{ '/assets/images/performance-analysis-tools/lmhead-int8-ncu.png' | relative_url }}"  loading="lazy">
