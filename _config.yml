@@ -21,8 +21,8 @@ author:
       years: 2026-至今
       major: 软件工程
   research_interests:
-    - Reinforce Learning
     - AI Infra
+    - Reinforce Learning
 
 # 文章链接格式：/2026/09/14/文章名.html
 permalink: /:year/:month/:day/:title.html
