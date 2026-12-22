@@ -1,6 +1,6 @@
 # ==================== 网站基本信息 ====================
 title: LightRadiance
-description: 记录我在强化学习方向上的阅读、实验与思考。
+description: 记录我在 AI Infra 与强化学习方向上的阅读、实验与思考。
 url: "https://lightradiance.github.io"
 baseurl: ""
 timezone: Asia/Shanghai
@@ -22,7 +22,7 @@ author:
       major: 软件工程
   research_interests:
     - AI Infra
-    - Reinforce Learning
+    - Reinforcement Learning
 
 # 文章链接格式：/2026/09/14/文章名.html
 permalink: /:year/:month/:day/:title.html

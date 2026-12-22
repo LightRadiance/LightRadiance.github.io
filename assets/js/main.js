@@ -1,6 +1,7 @@
 (function () {
   const content = document.getElementById("article-content");
   initImageViewer();
+  initCodeCopy();
 
   const toggle = document.querySelector(".article-aside-toggle");
   const aside = document.getElementById(toggle.getAttribute("aria-controls"));
@@ -185,6 +186,67 @@
         viewer.showModal();
         viewport.scrollTo(0, 0);
       });
+    }
+  }
+
+  function initCodeCopy() {
+    if (!content) return;
+
+    function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(text);
+      }
+      return new Promise(function (resolve, reject) {
+        const area = document.createElement("textarea");
+        area.value = text;
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
+        try {
+          document.execCommand("copy");
+          resolve();
+        } catch (err) {
+          reject(err);
+        } finally {
+          area.remove();
+        }
+      });
+    }
+
+    for (const pre of content.querySelectorAll("pre")) {
+      const code = pre.querySelector("code") || pre;
+      let host = pre.closest("div.highlighter-rouge");
+      if (!host) {
+        host = document.createElement("div");
+        host.className = "code-block";
+        pre.before(host);
+        host.append(pre);
+      } else {
+        host.classList.add("code-block");
+      }
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "copy-btn";
+      btn.textContent = "复制";
+      btn.setAttribute("aria-label", "复制内容");
+
+      let timer;
+      btn.addEventListener("click", function () {
+        const text = (code.textContent || "").replace(/\n$/, "");
+        copyText(text).then(function () {
+          clearTimeout(timer);
+          btn.textContent = "已复制";
+          btn.dataset.copied = "true";
+          timer = setTimeout(function () {
+            btn.textContent = "复制";
+            delete btn.dataset.copied;
+          }, 1600);
+        });
+      });
+
+      host.append(btn);
     }
   }
 })();

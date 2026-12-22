@@ -1,0 +1,136 @@
+.score-reader-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.prose .score-reader-heading h2 {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: inherit;
+}
+
+.score-reader-trigger {
+  flex: none;
+  min-block-size: 44px;
+  margin-inline-end: -0.625rem;
+  padding: 0 0.625rem;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--accent);
+  font: 550 0.875rem/1.25 var(--font-sans);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.score-reader-trigger:hover {
+  background: var(--card-bg);
+  color: var(--accent-strong);
+}
+
+.score-reader-toolbar button {
+  min-block-size: 44px;
+  padding: 0 0.75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--card-bg);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.score-reader {
+  position: fixed;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  block-size: 100dvh;
+  max-inline-size: none;
+  max-block-size: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: #171915;
+  color: #f3f1eb;
+  color-scheme: dark;
+}
+
+.score-reader-screen {
+  display: grid;
+  block-size: 100%;
+  grid-template-rows: minmax(0, 1fr) auto;
+  background: inherit;
+  color: inherit;
+}
+
+body:has(.score-reader[open]) {
+  overflow: hidden;
+}
+
+.score-reader-pages {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: 4px;
+  padding-inline: max(2px, env(safe-area-inset-left)) max(2px, env(safe-area-inset-right));
+  padding-block-start: env(safe-area-inset-top);
+}
+
+.score-reader-pages img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+}
+
+.score-reader-pages img:first-child:not(:only-child) {
+  object-position: right center;
+}
+
+.score-reader-pages img:last-child:not(:only-child) {
+  object-position: left center;
+}
+
+.score-reader-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 3px 4px max(3px, env(safe-area-inset-bottom));
+}
+
+.score-reader-toolbar button {
+  min-inline-size: 44px;
+  border-color: #4b4f46;
+  background: #282c25;
+  color: inherit;
+  font-size: 0.875rem;
+}
+
+.score-reader-toolbar button:not([aria-disabled="true"]):hover,
+.score-reader-toolbar button:focus-visible {
+  border-color: #a9ceb7;
+}
+
+.score-reader-toolbar button:focus-visible {
+  outline-color: #a9ceb7;
+  outline-offset: -3px;
+}
+
+.score-reader-toolbar button[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.score-reader-status {
+  min-inline-size: 4.5rem;
+  text-align: center;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}

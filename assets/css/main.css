@@ -338,6 +338,90 @@ a {
   font-size: 0.86em;
 }
 
+/* ---------- 首页：收集与随笔 ---------- */
+
+.collections-section {
+  padding-top: clamp(52px, 7vw, 80px);
+}
+
+.collection-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(32px, 5vw, 64px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.collection-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  height: 100%;
+  padding: 26px 0;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+}
+
+.collection-body {
+  min-width: 0;
+}
+
+.collection-title {
+  margin: 0;
+  font-size: clamp(1.12rem, 1.8vw, 1.28rem);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.45;
+  transition: color 0.2s ease;
+}
+
+.collection-item:hover .collection-title {
+  color: var(--accent);
+}
+
+.collection-summary {
+  display: block;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 0.94rem;
+  line-height: 1.7;
+}
+
+.collection-arrow {
+  flex: none;
+  padding-top: 0.22em;
+  color: var(--faint);
+  font-size: 1.1rem;
+  line-height: 1.5;
+  transition: transform 0.25s ease, color 0.2s ease;
+}
+
+.collection-item:hover .collection-arrow {
+  color: var(--accent);
+  transform: translateX(6px);
+}
+
+.essays-block {
+  margin-top: clamp(40px, 5.5vw, 60px);
+}
+
+.subsection-label {
+  margin: 0 0 12px;
+  color: var(--faint);
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+@media (max-width: 680px) {
+  .collection-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ---------- 首页：个人介绍 ---------- */
 
 .about {
@@ -547,7 +631,8 @@ a {
   scroll-margin-top: calc(var(--header-h) + 24px);
 }
 
-.prose h2 {
+.prose h2,
+.prose :where(.score-reader-heading) {
   margin-block: 2.2em 0.8em;
   padding-bottom: 0.4em;
   border-bottom: 1px solid var(--line);
@@ -668,6 +753,48 @@ a {
 
 .prose div.highlighter-rouge pre {
   margin: 0;
+}
+
+.prose .code-block {
+  position: relative;
+}
+
+.prose .code-block pre {
+  padding-top: 2.35rem;
+}
+
+.prose .copy-btn {
+  position: absolute;
+  top: 0.55rem;
+  right: 0.65rem;
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--bg);
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.prose .copy-btn:hover {
+  border-color: var(--line-strong);
+  color: var(--text);
+}
+
+.prose .copy-btn[data-copied="true"] {
+  border-color: var(--accent);
+  color: var(--accent-strong);
+}
+
+.prose .prompt-block pre {
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+  line-height: 1.75;
+  white-space: pre-wrap;
+  word-break: break-word;
 }
 
 .prose img {

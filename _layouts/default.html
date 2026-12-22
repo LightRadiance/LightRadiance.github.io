@@ -8,6 +8,9 @@
     <link rel="canonical" href="{{ page.url | absolute_url }}">
     <link rel="icon" href="{{ '/assets/images/favicon.svg' | relative_url }}" type="image/svg+xml">
     <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+    {% if page.score_reader %}
+    <link rel="stylesheet" href="{{ '/assets/css/score-reader.css' | relative_url }}">
+    {% endif %}
 
     <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
     <meta property="og:title" content="{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}">
@@ -47,6 +50,7 @@
         <nav class="site-nav" aria-label="主导航">
           <a href="{{ '/' | relative_url }}#about">简介</a>
           <a href="{{ '/' | relative_url }}#articles">文章</a>
+          <a href="{{ '/' | relative_url }}#collections">收集</a>
         </nav>
       </div>
     </header>

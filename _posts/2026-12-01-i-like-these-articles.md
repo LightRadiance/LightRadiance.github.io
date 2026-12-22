@@ -4,6 +4,7 @@ title: I Like these Articles
 date: 2026-12-01
 description: Articles I want to share
 tags: [文章]
+section: collection
 ---
 
 #### 后 AI 时代最重要的问题

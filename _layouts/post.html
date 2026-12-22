@@ -19,20 +19,46 @@ layout: default
     </div>
 
     <footer class="article-footer">
+      {% if page.section == "collection" or page.section == "essay" %}
+      <a class="back-link" href="{{ '/' | relative_url }}#collections">← 返回收集与随笔</a>
+      {% else %}
       <a class="back-link" href="{{ '/' | relative_url }}#articles">← 返回文章列表</a>
+      {% endif %}
 
-      {% if page.previous or page.next %}
+      {% if page.section == "collection" %}
+        {% assign nav_posts = site.posts | where: "section", "collection" %}
+      {% elsif page.section == "essay" %}
+        {% assign nav_posts = site.posts | where: "section", "essay" %}
+      {% else %}
+        {% assign nav_posts = site.posts | where_exp: "p", "p.section != 'collection'" | where_exp: "p", "p.section != 'essay'" %}
+      {% endif %}
+      {% assign prev_post = nil %}
+      {% assign next_post = nil %}
+      {% for item in nav_posts %}
+        {% if item.url == page.url %}
+          {% assign prev_index = forloop.index0 | plus: 1 %}
+          {% assign next_index = forloop.index0 | minus: 1 %}
+          {% if prev_index < nav_posts.size %}
+            {% assign prev_post = nav_posts[prev_index] %}
+          {% endif %}
+          {% if next_index >= 0 %}
+            {% assign next_post = nav_posts[next_index] %}
+          {% endif %}
+        {% endif %}
+      {% endfor %}
+
+      {% if prev_post or next_post %}
       <nav class="post-nav" aria-label="文章翻页">
-        {% if page.previous %}
-        <a class="post-nav-link" href="{{ page.previous.url | relative_url }}">
+        {% if prev_post %}
+        <a class="post-nav-link" href="{{ prev_post.url | relative_url }}">
           <span class="post-nav-label">上一篇</span>
-          <span class="post-nav-title">{{ page.previous.title }}</span>
+          <span class="post-nav-title">{{ prev_post.title }}</span>
         </a>
         {% endif %}
-        {% if page.next %}
-        <a class="post-nav-link" href="{{ page.next.url | relative_url }}">
+        {% if next_post %}
+        <a class="post-nav-link" href="{{ next_post.url | relative_url }}">
           <span class="post-nav-label">下一篇</span>
-          <span class="post-nav-title">{{ page.next.title }}</span>
+          <span class="post-nav-title">{{ next_post.title }}</span>
         </a>
         {% endif %}
       </nav>
@@ -82,3 +108,21 @@ layout: default
 </dialog>
 
 <script src="{{ '/assets/js/main.js' | relative_url }}" defer></script>
+
+{% if page.score_reader %}
+<dialog class="score-reader" id="score-reader" aria-label="曲谱阅读模式">
+  <div class="score-reader-screen">
+    <div class="score-reader-pages"></div>
+    <div class="score-reader-toolbar">
+      <button type="button" class="score-reader-previous" aria-label="上一页" aria-keyshortcuts="ArrowLeft PageUp">←</button>
+      <span class="score-reader-status" role="status"></span>
+      <button type="button" class="score-reader-next" aria-label="下一页" aria-keyshortcuts="ArrowRight PageDown">→</button>
+      <button type="button" class="score-reader-mode">单页</button>
+      <form method="dialog">
+        <button type="submit" autofocus>退出</button>
+      </form>
+    </div>
+  </div>
+</dialog>
+<script src="{{ '/assets/js/score-reader.js' | relative_url }}" defer></script>
+{% endif %}

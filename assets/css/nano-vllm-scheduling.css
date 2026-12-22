@@ -1,0 +1,401 @@
+/* Keep the two setup tables aligned with the replay below. */
+.prose .nv-setup {
+  display: table;
+  inline-size: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+}
+
+@media (max-width: 600px) {
+  .prose .nv-setup :is(th, td) {
+    padding: 0.55em 0.35em;
+  }
+
+  .prose .nv-requests {
+    font-size: clamp(0.75rem, 3.55vw, 0.9rem);
+  }
+
+  /* Give the description a full line below the parameter and its value. */
+  .nv-params tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+  }
+
+  .nv-params th:last-child {
+    display: none;
+  }
+
+  .prose .nv-params td:not(:last-child) {
+    padding-bottom: 0;
+    border: 0;
+  }
+
+  .prose .nv-params td:last-child {
+    grid-column: 1 / -1;
+    padding-top: 0.2em;
+    color: var(--muted);
+  }
+}
+
+/* This post uses the site's light and dark theme variables. */
+.nv-scheduler {
+  --A: #3489dc;
+  --B: #9267df;
+  --C: #199e92;
+  --D: #e97b27;
+  --nv-error: #bc3936;
+  --nv-surface: color-mix(in srgb, var(--text) 5%, var(--bg));
+  --nv-track: color-mix(in srgb, var(--text) 14%, var(--bg));
+  --nv-quiet: color-mix(in srgb, var(--text) 75%, var(--bg));
+  --nv-hit: color-mix(in srgb, var(--C) 70%, var(--text));
+  --nv-hash: color-mix(in srgb, var(--D) 72%, var(--text));
+  container-type: inline-size;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-color-scheme: dark) {
+  .nv-scheduler {
+    --A: #83c3ff;
+    --B: #ae94f4;
+    --C: #66cec3;
+    --D: #ffa765;
+    --nv-error: #ff9494;
+  }
+}
+
+.nv-scheduler svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.nv-scheduler .nv-title {
+  margin-bottom: 0.6rem;
+  font-size: 1.05rem;
+  font-weight: 650;
+}
+
+.nv-scheduler .nv-controls,
+.nv-scheduler .nv-key,
+.nv-scheduler .nv-batch {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.nv-scheduler .nv-controls {
+  padding-block: 0.5rem;
+}
+
+.nv-scheduler button {
+  appearance: none;
+  border: 1px solid var(--line-strong);
+  border-radius: 1.3rem;
+  color: var(--text);
+  background: var(--bg);
+  font: inherit;
+  padding: 0.35rem 0.8rem;
+  min-height: 2.2rem;
+  cursor: pointer;
+}
+
+.nv-scheduler button:enabled:hover {
+  border-color: var(--accent);
+}
+
+.nv-scheduler button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.nv-scheduler button[aria-pressed="true"],
+.nv-scheduler [data-play] {
+  color: var(--bg);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.nv-scheduler .nv-scrub {
+  display: flex;
+  flex: 1 1 190px;
+  align-items: center;
+  gap: 0.65rem;
+  white-space: nowrap;
+}
+
+.nv-scheduler input[type="range"] {
+  margin: 0;
+  min-width: 0;
+  flex: 1;
+  height: 2.2rem;
+  cursor: pointer;
+  accent-color: var(--accent);
+}
+
+.nv-scheduler .nv-key,
+.nv-scheduler .nv-counts,
+.nv-scheduler .nv-hint {
+  font-size: 0.8rem;
+  color: var(--nv-quiet);
+}
+
+.nv-scheduler .nv-key {
+  gap: 0.2rem 0.95rem;
+  padding-block: 0.45rem;
+}
+
+.nv-scheduler .nv-key span,
+.nv-scheduler .nv-member {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.nv-scheduler .nv-key i {
+  display: inline-block;
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 650;
+  line-height: 1;
+}
+
+.nv-scheduler .nv-bar {
+  width: 17px;
+  height: 9px;
+  border-radius: 3px;
+  background: currentColor;
+}
+
+.nv-scheduler .nv-dot,
+.nv-scheduler .nv-ring {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+}
+
+.nv-scheduler .nv-dot {
+  background: currentColor;
+}
+
+.nv-scheduler .nv-pause {
+  width: 8px;
+  height: 9px;
+  border-inline: 3px solid currentColor;
+}
+
+#nv-paths .nv-controls {
+  border-top: 1px solid var(--line);
+}
+
+.nv-scheduler .nv-batch {
+  padding-top: 0.6rem;
+  min-height: 4rem;
+}
+
+.nv-scheduler .nv-id {
+  display: inline-grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  font-weight: 650;
+  background: color-mix(in srgb, var(--request) 38%, var(--bg));
+}
+
+.nv-scheduler .nv-chunks {
+  flex: 1 1 230px;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.nv-scheduler .nv-chunk {
+  display: grid;
+  grid-template-columns: 25px 1fr auto;
+  align-items: center;
+  column-gap: 0.5rem;
+}
+
+.nv-scheduler .nv-track {
+  display: flex;
+  overflow: hidden;
+  height: 12px;
+  border-radius: 4px;
+  background: var(--nv-track);
+}
+
+.nv-scheduler .nv-counts {
+  grid-column: 2 / -1;
+  gap: 0.2rem 0.8rem;
+  padding-block: 0.25rem 0;
+}
+
+.nv-scheduler .nv-counts i,
+.nv-scheduler .nv-swatch {
+  width: 12px;
+  height: 9px;
+  border-radius: 2px;
+}
+
+.nv-scheduler .nv-cached {
+  background: color-mix(in srgb, var(--request) 34%, var(--bg));
+}
+
+.nv-scheduler .nv-compute {
+  background: var(--request);
+}
+
+.nv-scheduler .nv-left {
+  background: var(--nv-track);
+}
+
+.nv-scheduler .nv-yes {
+  color: var(--nv-hit);
+}
+
+.nv-scheduler .nv-no {
+  color: var(--nv-error);
+}
+
+@container (max-width: 420px) {
+  .nv-scheduler .nv-key {
+    font-size: 0.75rem;
+    gap: 0.2rem 0.55rem;
+  }
+
+  .nv-scheduler .nv-controls {
+    gap: 0.35rem;
+  }
+
+  #nv-hashes .nv-controls {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .nv-scheduler .nv-counts {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (pointer: coarse) {
+  .nv-scheduler button,
+  .nv-scheduler input[type="range"] {
+    min-height: 44px;
+  }
+
+  .nv-scheduler button {
+    min-width: 44px;
+  }
+}
+
+@container (max-width: 328px) {
+  #nv-paths .nv-key:not(.nv-counts) {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Keep the scheduling conditions readable without sideways scrolling. */
+.prose .nv-snippet pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .prose .nv-snippet pre {
+    font-size: 0.8125rem;
+    padding: 0.8rem;
+  }
+
+  .prose .nv-progress {
+    font-size: 0.8125rem;
+  }
+}
+
+#nv-lifecycle .nv-controls {
+  flex-direction: column;
+  gap: 0.4rem;
+  padding-bottom: 0;
+}
+
+#nv-lifecycle button {
+  min-width: 6.5rem;
+}
+
+#nv-lifecycle .nv-hint {
+  min-height: 1.5em;
+}
+
+/* Section 1.5 uses the same request colours and controls as the queue replay. */
+.nv-scheduler .nv-values {
+  background: var(--nv-surface);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding-block: 0.5rem;
+  border-radius: 9px;
+  gap: 0.5rem;
+}
+
+.nv-scheduler .nv-values div {
+  display: grid;
+  gap: 0.15rem;
+  text-align: center;
+}
+
+.nv-scheduler .nv-values span {
+  color: var(--nv-quiet);
+  font-size: 0.8rem;
+}
+
+.nv-scheduler [data-input-view] {
+  margin-block: 0.6rem;
+}
+
+#nv-slots .nv-scrub {
+  flex-basis: 100%;
+}
+
+@container (max-width: 540px) {
+  .nv-scheduler .nv-values {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  :is(#nv-pack, #nv-decode) .nv-controls:first-child {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  #nv-slots .nv-controls {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  #nv-slots :is([data-play], .nv-scrub) {
+    grid-column: 1 / -1;
+  }
+}
+
+#nv-pack .nv-scrub {
+  min-width: 0;
+  flex-basis: 0;
+}
+
+#nv-pack .nv-controls:has([data-shift]) {
+  flex-wrap: nowrap;
+}
+
+#nv-pack [data-shift] {
+  padding: 0;
+  min-width: 2.4rem;
+  font-size: 1.1rem;
+}
+
+@media (pointer: coarse) {
+  #nv-pack [data-shift] {
+    min-width: 44px;
+  }
+}
